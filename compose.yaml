@@ -1,0 +1,23 @@
+name: zveno
+services:
+  web:
+    image: zveno-web:local
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:8091:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=8m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 1.0
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "3"

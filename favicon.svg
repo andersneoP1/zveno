@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+  <defs>
+    <linearGradient id="glass" x1=".2" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#b9f4ff"/><stop offset=".34" stop-color="#619dff"/>
+      <stop offset=".66" stop-color="#304ff2"/><stop offset="1" stop-color="#86daff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2=".95" y2=".1">
+      <stop stop-color="#5374ff"/><stop offset=".56" stop-color="#a9eeff"/><stop offset="1" stop-color="#526aff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#glass)" fill-rule="evenodd" d="M4 28C11 13 27-1 35 4C46 9 54 28 45 42C39 52 20 42 8 44C1 45 0 38 4 28ZM12 37C20 35 33 42 37 34C41 26 37 16 32 14C28 12 20 22 12 37Z"/>
+  <path fill="url(#fold)" d="M4 42C11 43 20 30 25 21C30 12 33 10 38 13C33 6 25 11 18 21C12 30 10 38 4 42Z"/>
+  <path fill="#d4f7ff" d="M7 39Q14 36 27 16Q17 35 7 39Z"/>
+</svg>

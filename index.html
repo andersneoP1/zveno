@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <title>Звено — автоматизация малого бизнеса, Telegram-боты и сайты</title>
+  <meta name="description" content="Команда «Звено» автоматизирует продажи, склад, оплату и документы. Подключаем CRM, создаём сайты, личные кабинеты, Telegram-ботов и дашборды.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Звено">
+  <meta property="og:title" content="Звено — автоматизация для малого бизнеса">
+  <meta property="og:description" content="Автоматизируем продажи, заказы, оплату и отчёты. Связываем CRM, сайт и Telegram.">
+  <meta property="og:image" content="assets/images/share.jpg">
+  <meta property="og:image:alt" content="Звено. Автоматизация для малого бизнеса">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/fonts/nunito-cyrillic.woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demos.css">
+  <script defer src="config.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/demos.js"></script>
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/ribbon.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="«Звено», наверх"><img src="favicon.svg?v=2" width="42" height="42" alt="">Звено</a>
+    <nav id="nav" aria-label="Разделы сайта">
+      <a href="#services">Услуги</a>
+      <a href="#demo">Демо</a>
+      <a href="#steps">Этапы работы</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a data-tg class="button compact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Telegram</a>
+    <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="Команда «Звено»">
+    <div class="backdrop" aria-hidden="true">
+      <div class="crystal">
+        <img width="1536" height="1536" src="assets/images/ribbon.webp" fetchpriority="high" alt="">
+        <canvas width="640" height="640" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="wrap stage">
+      <h1>Автоматизация<span><i>/</i> для малого бизнеса <i>/</i></span></h1>
+      <div class="scene">
+        <div aria-hidden="true" class="signal signal-0"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#site"/></svg>Новая заявка<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></div>
+        <div aria-hidden="true" class="signal signal-1"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#crm"/></svg>Добавлено в CRM<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></div>
+        <div aria-hidden="true" class="signal signal-2"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Уведомление в Telegram<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></div>
+        <button type="button" class="motion" aria-label="Остановить вращение ленты" hidden></button>
+      </div>
+      <div class="intro">
+        <p>Мы — команда «Звено». Связываем продажи, склад и&nbsp;оплату, чтобы вы не&nbsp;переносили данные вручную.</p>
+        <div class="actions"><a data-tg class="button "><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Написать в Telegram</a><a class="watch" href="#demo"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg></span>Смотреть демо</a></div>
+      </div>
+    </div>
+    <div class="wrap shortcuts">
+      <a href="#bots"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bot"/></svg>Telegram-боты</a>
+      <a href="#sites"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#site"/></svg>Сайты и лендинги</a>
+      <a href="#links"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#link"/></svg>Интеграции</a>
+      <a href="#dashboards"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart"/></svg>Дашборды</a>
+    </div>
+  </section>
+  <section class="wrap section problems">
+    <h2><i>/</i> На что уходит ваше время? <i>/</i></h2>
+    <div class="grid">
+      <article><div class="wire wire-0" aria-hidden="true"></div><h3>Заявки теряются</h3><p>Клиенты пишут в разные чаты. Сложно отследить, кто ещё ждёт ответа.</p></article>
+      <article><div class="wire wire-1" aria-hidden="true"></div><h3>Данные приходится копировать</h3><p>Сначала из переписки в таблицу, потом в CRM. При каждом переносе можно ошибиться.</p></article>
+      <article><div class="wire wire-2" aria-hidden="true"></div><h3>Вопросы повторяются</h3><p>Каждый день вы заново объясняете, как записаться, когда есть свободное время и как оплатить.</p></article>
+      <article><div class="wire wire-3" aria-hidden="true"></div><h3>Отчёты собираются вручную</h3><p>Чтобы узнать, какие заявки дошли до оплаты, приходится сверять данные из разных сервисов.</p></article>
+    </div>
+  </section>
+  <section class="wrap section business" id="services">
+    <h2><i>/</i> Решения для бизнеса <i>/</i></h2>
+    <div class="business-layout">
+      <div class="directions" role="group" aria-label="Выберите направление">
+        <button type="button" aria-controls="solution-funnel" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#funnel"/></svg>Продажи и CRM<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#go"/></svg></button>
+        <button type="button" aria-controls="solution-box" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#box"/></svg>Заказы и склад<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#go"/></svg></button>
+        <button type="button" aria-controls="solution-wallet" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg>Счета и оплаты<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#go"/></svg></button>
+        <button type="button" aria-controls="solution-doc" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"/></svg>Документы<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#go"/></svg></button>
+        <button type="button" aria-controls="solution-user" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg>Кабинет клиента<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#go"/></svg></button>
+        <button type="button" aria-controls="solution-tasks" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tasks"/></svg>Задачи команды<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#go"/></svg></button>
+      </div>
+      <div class="solutions" aria-live="polite">
+        <div class="solution" id="solution-funnel">
+          <ol class="flow" aria-label="Как это работает">
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#site"/></svg></span>Заявка</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#crm"/></svg></span>Сделка</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg></span>Напоминание</li>
+          </ol>
+          <h3>От заявки до сделки</h3>
+          <p>Соберём обращения с сайта и из Telegram в CRM. Система назначит менеджера и напомнит ему о заявках без ответа.</p>
+          <a data-tg data-topic="Продажи и CRM" class="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Обсудить в Telegram</a>
+        </div>
+        <div class="solution" id="solution-box" inert>
+          <ol class="flow" aria-label="Как это работает">
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cart"/></svg></span>Заказ</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#box"/></svg></span>Резерв</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#site"/></svg></span>Остатки</li>
+          </ol>
+          <h3>Остатки на сайте и складе</h3>
+          <p>При заказе система зарезервирует товар, обновит остатки на сайте и предупредит закупщика, если пора пополнить запас.</p>
+          <a data-tg data-topic="Заказы и склад" class="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Обсудить в Telegram</a>
+        </div>
+        <div class="solution" id="solution-wallet" inert>
+          <ol class="flow" aria-label="Как это работает">
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"/></svg></span>Счёт</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg></span>Оплата</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>Статус</li>
+          </ol>
+          <h3>Видно, какие счета оплачены</h3>
+          <p>Свяжем оплату с заказом. Когда деньги поступят, статус обновится, а менеджер увидит, кому ещё нужно напомнить о платеже.</p>
+          <a data-tg data-topic="Счета и оплаты" class="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Обсудить в Telegram</a>
+        </div>
+        <div class="solution" id="solution-doc" inert>
+          <ol class="flow" aria-label="Как это работает">
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#crm"/></svg></span>Данные CRM</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"/></svg></span>Документ</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>Согласование</li>
+          </ol>
+          <h3>Договоры и акты без ручного ввода</h3>
+          <p>Реквизиты и состав заказа попадут в шаблон из CRM. Сотруднику останется проверить документ и отправить его на согласование.</p>
+          <a data-tg data-topic="Документы" class="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Обсудить в Telegram</a>
+        </div>
+        <div class="solution" id="solution-user" inert>
+          <ol class="flow" aria-label="Как это работает">
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg></span>Клиент</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cart"/></svg></span>Заказы</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#doc"/></svg></span>Документы</li>
+          </ol>
+          <h3>Заказы в личном кабинете</h3>
+          <p>Клиент сможет отследить доставку, скачать документы и повторить заказ без звонка менеджеру. История покупок сохранится в CRM.</p>
+          <a data-tg data-topic="Кабинет клиента" class="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Обсудить в Telegram</a>
+        </div>
+        <div class="solution" id="solution-tasks" inert>
+          <ol class="flow" aria-label="Как это работает">
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tasks"/></svg></span>Задача</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"/></svg></span>Исполнитель</li>
+            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart"/></svg></span>Контроль</li>
+          </ol>
+          <h3>Задачи и сроки под контролем</h3>
+          <p>После оплаты заказа склад получит задание на сборку. Если команда не успевает к отгрузке, руководителю придёт уведомление.</p>
+          <a data-tg data-topic="Задачи команды" class="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Обсудить в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section services">
+    <h2><i>/</i> Боты, сайты и аналитика <i>/</i></h2>
+    <div class="grid">
+      <article id="bots"><div class="object object-0" aria-hidden="true"></div><h3>Telegram-боты</h3><p>Бот ответит на частые вопросы, запишет клиента на услугу и напомнит о визите.</p></article>
+      <article id="sites"><div class="object object-1" aria-hidden="true"></div><h3>Сайты и лендинги</h3><p>Расскажем о вашем предложении и сделаем так, чтобы клиент мог оставить заявку прямо на сайте.</p></article>
+      <article id="links"><div class="object object-2" aria-hidden="true"></div><h3>Интеграции</h3><p>Свяжем сайт, Telegram, CRM, таблицы и оплату. Данные будут обновляться автоматически.</p></article>
+      <article id="dashboards"><div class="object object-3" aria-hidden="true"></div><h3>Дашборды и отчёты</h3><p>Соберём заявки, продажи и оплаты на одном экране. Вы увидите, как меняются показатели.</p></article>
+    </div>
+    <div class="custom"><div><h3>Автоматизация под вашу задачу</h3><p>Расскажите, что делаете вручную. Мы разберёмся в процессе и предложим решение.</p></div><a data-tg class="button "><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Написать в Telegram</a></div>
+  </section>
+  <section class="section demos" id="demo">
+    <div class="wrap">
+      <h2><i>/</i> Демо-решения <i>/</i></h2>
+      <p>Попробуйте сами. Данные условные, заявки никуда не отправляются.</p>
+      <div class="choices" role="group" aria-label="Выберите демо">
+        <button aria-pressed="true" aria-controls="preview"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg><strong>Онлайн-запись</strong></button>
+        <button aria-pressed="false" aria-controls="preview"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chart"/></svg><strong>Продажи в CRM</strong></button>
+        <button aria-pressed="false" aria-controls="preview"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#map"/></svg><strong>Подбор тура</strong></button>
+        <button aria-pressed="false" aria-controls="preview"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#kiosk"/></svg><strong>Киоск на стенде</strong></button>
+      </div>
+      <div id="preview" data-demo="booking">
+        <div class="demo-copy" aria-live="polite">
+          <div>
+            <span>Telegram Mini App</span>
+            <h3>Запись в барбершоп без переписки</h3>
+            <p>Клиент выбирает услуги и мастера прямо в Telegram. Расписание показывает только те окна, в которые поместится весь визит.</p>
+          </div>
+          <div hidden>
+            <span>CRM и аналитика</span>
+            <h3>От заявки на сайте до оплаты</h3>
+            <p>Менеджер видит, кому перезвонить и что делать дальше. Проведите заказ по этапам и посмотрите, как меняется сводка продаж.</p>
+          </div>
+          <div hidden>
+            <span>Сайт турагентства</span>
+            <h3>Подбор тура до звонка менеджера</h3>
+            <p>Клиент выбирает направление, срок и число гостей. Менеджер получает готовый запрос и может сразу предложить подходящие варианты.</p>
+          </div>
+          <div hidden>
+            <span>Интерактивная выставка</span>
+            <h3>Памятная открытка со стенда</h3>
+            <p>Посетитель отвечает на вопросы о технологиях и узнаёт свою профессию будущего. Открытку можно сохранить на память, а на стенде — распечатать.</p>
+          </div>
+        </div>
+        <div class="demo-screen">
+          <div class="demo-panel" id="booking">
+            <div class="cover"><img loading="lazy" src="assets/images/barber.webp" alt=""><b>Барбершоп</b><span>Запись на завтра</span></div>
+            <div class="demo-form">
+              <div class="row">Услуги <output id="duration"></output></div>
+              <div class="pick" id="cuts" role="group" aria-label="Услуги"><button aria-pressed="true">Стрижка</button><button aria-pressed="false">Борода</button></div>
+              <div class="row">Мастер</div>
+              <div class="pick" id="masters" role="group" aria-label="Мастер"><button aria-pressed="true">Алексей</button><button aria-pressed="false">Илья</button></div>
+              <div class="row">Свободное время</div>
+              <div class="pick" role="group" aria-label="Свободное время" id="slots"></div>
+              <button class="run">Подтвердить запись</button>
+            </div>
+          </div>
+          <div class="demo-panel" id="sales" hidden>
+            <div class="row"><b>Продажи</b><div class="pick" id="period" role="group" aria-label="Период"><button aria-pressed="true">Неделя</button><button aria-pressed="false">Месяц</button></div></div>
+            <div class="stats" aria-live="polite"></div>
+            <div class="plot" aria-hidden="true"></div>
+            <div class="sale">
+              <div class="row">Заявка с сайта <span id="status"></span></div>
+              <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div id="next" aria-live="polite"></div>
+            </div>
+            <button class="run">Взять в работу</button>
+          </div>
+          <div class="demo-panel" id="tour" hidden>
+            <div class="cover"><img loading="lazy" src="assets/images/coast.webp" alt=""><b></b><span></span></div>
+            <div class="demo-form">
+              <div class="row">Какой отдых вам ближе?</div>
+              <div class="pick" id="theme" role="group" aria-label="Тип отдыха"><button aria-pressed="true">Море</button><button aria-pressed="false">Горы</button><button aria-pressed="false">Город</button></div>
+              <div class="row">Длительность</div>
+              <div class="pick" id="nights" role="group" aria-label="Длительность"><button aria-pressed="true">3 ночи</button><button aria-pressed="false">5 ночей</button><button aria-pressed="false">7 ночей</button></div>
+              <div class="row">Гости</div>
+              <div class="pick" id="guests" role="group" aria-label="Гости"><button aria-pressed="true">1 гость</button><button aria-pressed="false">2 гостя</button><button aria-pressed="false">3 гостя</button></div>
+              <button class="run">Собрать заявку</button>
+            </div>
+          </div>
+          <div class="demo-panel" id="kiosk" hidden>
+            <canvas width="1080" height="540" role="img"></canvas>
+            <div class="row">Что вас увлекает?</div>
+            <div class="pick" id="interest" role="group" aria-label="Интересы"><button aria-pressed="true">Космос</button><button aria-pressed="false">Роботы</button><button aria-pressed="false">Энергия</button></div>
+            <div class="row">Ваша суперсила</div>
+            <div class="pick" id="skill" role="group" aria-label="Суперсила"><button aria-pressed="true">Точность</button><button aria-pressed="false">Скорость</button><button aria-pressed="false">Фантазия</button></div>
+            <div class="row">Цвет открытки <div class="pick" id="ink" role="group" aria-label="Цвет открытки"><button aria-pressed="true">Синий</button><button aria-pressed="false">Мята</button><button aria-pressed="false">Роза</button></div></div>
+            <button class="run">Скачать открытку · PNG</button>
+          </div>
+        </div>
+        <a data-tg class="button demo-cta"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Хочу похожее решение</a>
+      </div>
+    </div>
+  </section>
+  <section id="steps" class="wrap section">
+    <h2><i>/</i> Как мы работаем <i>/</i></h2>
+    <ol class="steps"><li><h3>Знакомимся с задачей</h3><p>Вы рассказываете, как устроена работа и что хотелось бы упростить. Можно текстом или голосовым сообщением.</p></li>
+      <li><h3>Предлагаем решение</h3><p>Показываем, как будет работать автоматизация. Вместе определяем объём работ, сроки и стоимость.</p></li>
+      <li><h3>Разрабатываем</h3><p>Собираем решение, подключаем нужные сервисы и показываем промежуточный результат.</p></li>
+      <li><h3>Проверяем и запускаем</h3><p>Вместе проходим путь клиента от заявки до результата. После запуска показываем вашей команде, как всё работает.</p></li></ol>
+  </section>
+  <section class="quote section">
+    <div class="wrap">
+      <h2>Решения индивидуальны.</h2>
+      <p>Напишите задачу, сориентируем по услугам.</p>
+      <a data-tg class="button "><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Написать в Telegram</a>
+      <small>Можно без технического задания. Просто расскажите, что хотите упростить.</small>
+    </div>
+  </section>
+  <section class="section wrap faq" id="faq">
+    <h2><i>/</i> Частые вопросы <i>/</i></h2>
+    <div class="question"><h3><button aria-expanded="false" aria-controls="answer0">Сколько стоит разработка?<span aria-hidden="true"></span></button></h3><div id="answer0" aria-hidden="true"><div><p>Стоимость зависит от функций и количества подключаемых сервисов. Опишите задачу, и мы предложим варианты с оценкой работ.</p></div></div></div>
+    <div class="question"><h3><button aria-expanded="false" aria-controls="answer1">Сколько времени займёт проект?<span aria-hidden="true"></span></button></h3><div id="answer1" aria-hidden="true"><div><p>Для оценки нужно понять, какие данные передавать и какие сервисы подключить. Согласуем сроки до начала разработки.</p></div></div></div>
+    <div class="question"><h3><button aria-expanded="false" aria-controls="answer2">Можно обратиться без технического задания?<span aria-hidden="true"></span></button></h3><div id="answer2" aria-hidden="true"><div><p>Да. Приведите пример обычного рабочего дня. Мы зададим уточняющие вопросы и поможем сформулировать задачу.</p></div></div></div>
+    <div class="question"><h3><button aria-expanded="false" aria-controls="answer3">Можно подключить уже работающий сайт или CRM?<span aria-hidden="true"></span></button></h3><div id="answer3" aria-hidden="true"><div><p>Сначала проверим, какие способы обмена данными поддерживают ваши сервисы. Если они совместимы, настроим передачу данных между ними.</p></div></div></div>
+    <div class="question"><h3><button aria-expanded="false" aria-controls="answer4">Можно начать с одной задачи?<span aria-hidden="true"></span></button></h3><div id="answer4" aria-hidden="true"><div><p>Да. Например, сначала настроим уведомления о новых заявках в Telegram. Позже можно добавить запись в CRM и отчёт по продажам.</p></div></div></div>
+    <div class="question"><h3><button aria-expanded="false" aria-controls="answer5">Будут ли дополнительные расходы?<span aria-hidden="true"></span></button></h3><div id="answer5" aria-hidden="true"><div><p>В зависимости от проекта могут понадобиться домен, хостинг или подписки на сервисы. Обсудим эти расходы заранее.</p></div></div></div>
+  </section>
+  <section id="contacts" class="wrap section">
+    <h2>Давайте обсудим <br>вашу задачу <i>/</i></h2>
+    <div><p>Расскажите, на что уходит время в вашем бизнесе. Предложим, что можно автоматизировать.</p>
+    <div class="actions"><a data-tg class="button "><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Написать в Telegram</a><a class="email" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Написать на почту</a></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top" aria-label="«Звено», наверх"><img src="favicon.svg?v=2" width="42" height="42" alt="">Звено</a><a class="handle" hidden></a><a class="address" hidden></a><a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#down"/></svg></a></div></footer>
+<a data-tg class="button sticky"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tg"/></svg>Написать в Telegram</a>
+<dialog aria-labelledby="dialog-title">
+  <button class="close" aria-label="Закрыть">×</button>
+  <h2 id="dialog-title">Связь с командой</h2>
+  <p>Telegram пока не подключён.</p>
+  <p class="draft"></p>
+  <button class="button copy" aria-live="polite">Скопировать текст</button>
+  <a class="email" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Написать на почту</a>
+</dialog>
+</body>
+</html>
