@@ -5,15 +5,15 @@
   // Closed band with a half-twist. Each cross-section is a softly bevelled rectangle.
   function band() {
     const {sin, cos, abs, sign, PI} = Math;
-    const sections = 320, sides = 48;
+    const sections = 240, sides = 40;
     const points = [], indices = [];
     function surface(u, v) {
       const curve = t => sign(t) * abs(t) ** 0.44;
-      const a = .455 * curve(cos(v));
-      const b = .126 * curve(sin(v));
+      const a = .32 * curve(cos(v));
+      const b = .112 * curve(sin(v));
       const twist = u * .5 + .48 * sin(2*u + .15) + .42;
-      const r = 1 + .095 * sin(3*u) + a*cos(twist) - b*sin(twist);
-      return [r*cos(u), r*sin(u), .46*sin(2*u-.4) + a*sin(twist) + b*cos(twist)];
+      const r = 1 + .07 * sin(3*u) + a*cos(twist) - b*sin(twist);
+      return [r*cos(u), r*sin(u), .11*sin(2*u-.4) + a*sin(twist) + b*cos(twist)];
     }
 
     for (let i=0; i<=sections; i++) {
@@ -42,25 +42,30 @@
     uniform float t;
     out vec3 P, N;
     out float E;
+    flat out float ruby;
     mat2 rot(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
-    vec3 rotate(vec3 v) {
-      v.xy = rot(t-.63) * v.xy;
-      v.yz = rot(.65+.40*sin(t*2.0)) * v.yz;
-      v.xz = rot(.24+.4*cos(t)) * v.xz;
-      v.xy = rot(.69) * v.xy;
+    // Spin in the two inclined planes, then turn the linked pair as a unit.
+    vec3 orient(vec3 v, float offset) {
+      v.xy = rot(mix(t+.35, -1.80-t, ruby)) * v.xy;
+      v.yz = rot(mix(.52,-.625,ruby) + .105*sin(2.*t)) * v.yz;
+      v.x += offset;
+      v.xz = rot(.10*cos(t)) * v.xz;
+      v.xy = rot(.47+.085*sin(t)) * v.xy;
       return v;
     }
     void main() {
-      P = rotate(position);
-      N = rotate(normal);
+      ruby = float(gl_InstanceID);
+      P = orient(position * mix(1.,.82,ruby), mix(-.44,.63,ruby));
+      N = orient(normal,0.);
       E = edge;
-      gl_Position = vec4(P.xy/1.70, -P.z*.29, 1.-P.z*.085);
+      gl_Position = vec4(P.xy/2.08, -P.z*.29, 1.-P.z*.07);
     }`;
 
   const fragment = `#version 300 es
     precision highp float;
     in vec3 P, N;
     in float E;
+    flat in float ruby;
     uniform float t;
     out vec4 color;
     float strip(float x,float w) {
@@ -92,21 +97,23 @@
       vec3 reflection=reflect(-view,n);
       vec3 refracted=refract(-view,n,.68);
       vec3 inner=normalize(refracted + vec3(.48*P.xy,.0) - .34*n);
-      vec3 deep=vec3(.003,.013,.055);
+      vec3 deep=vec3(.003,.012,.052);
       vec3 blue=vec3(.035,.25,.96);
       vec3 tint=.52+.48*cos(vec3(4.2,2.1,0.)+4.*n.y+phase);
-      vec3 c=deep+blue*(.023+.1*E*E)+.053*tint;
-      c+=studio(reflection,phase)*(.51+.45*rim);
-      c+=studio(inner,phase)*vec3(.10,.18,.4);
+      vec3 c=deep+blue*(.05+.14*E*E)+.038*tint;
+      c+=studio(reflection,phase)*(.41+.53*rim);
+      c+=studio(inner,phase)*vec3(.12,.21,.42);
       c+=rim*vec3(.11,.26,.63);
       c+=strip(E-.92,.018)*vec3(.08,.27,.68);
       c+=strip(E-.985,.009)*vec3(.42,.60,.92);
       c+=strip(facing,.15)*vec3(.6,.81,1.);
-      color=vec4(c*(gl_FrontFacing ? .97 : .17),1.);
+      // Share the studio highlights and keep the hot edges close to white.
+      vec3 red=vec3(c.b, mix(c.r,c.g,.16), mix(c.g,c.r,.40));
+      color=vec4(mix(c,.86*red,ruby),1.);
     }`;
 
   let gl, program, angle, count, frame, last;
-  const initialAngle = 1.36;
+  const initialAngle = 4.08; // Matches the still frame used without WebGL.
   let time = initialAngle;
   const pause = document.querySelector('.motion');
   let paused = false;
@@ -114,7 +121,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   function setup() {
-    gl = canvas.getContext('webgl2', {alpha:false, depth:false, antialias:true, powerPreference:'low-power'});
+    gl = canvas.getContext('webgl2', {alpha:false, depth:true, antialias:true, powerPreference:'low-power'});
     if (!gl) return false;
     program = gl.createProgram();
     function attach(type, code) {
@@ -144,18 +151,29 @@
       gl.enableVertexAttribArray(i);
       gl.vertexAttribPointer(i,size,gl.FLOAT,false,28,i*12);
     });
-    // Screen blending keeps the far facets visible regardless of triangle order.
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
+    gl.enable(gl.CULL_FACE);
+    gl.enable(gl.DEPTH_TEST);
+    gl.blendColor(0,0,0,.17);
+    gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE);
     return true;
   }
 
   function draw(now) {
-    if (last) time += Math.min(now-last,64) * (2*Math.PI/24000);
+    if (last && !paused) time += Math.min(now-last,64) * (2*Math.PI/32000);
     last = now;
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(angle,time);
-    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
+    gl.drawElementsInstanced(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0,2);
+    // Let the inside of the glass catch reflections through the front surface.
+    gl.cullFace(gl.FRONT);
+    gl.depthFunc(gl.GREATER);
+    gl.depthMask(false);
+    gl.enable(gl.BLEND);
+    gl.drawElementsInstanced(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0,2);
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+    gl.depthFunc(gl.LESS);
+    gl.cullFace(gl.BACK);
     if (!canvas.classList.contains('ready')) {
       canvas.classList.add('ready');
       if (pause) pause.hidden = false;
@@ -187,7 +205,7 @@
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas.closest('.hero') || canvas);
   pause?.addEventListener('click', () => {
     paused = !paused;
-    pause.setAttribute('aria-label', paused ? 'Продолжить вращение ленты' : 'Остановить вращение ленты');
+    pause.setAttribute('aria-label', paused ? 'Продолжить вращение колец' : 'Остановить вращение колец');
     pause.classList.toggle('paused',paused);
     sync();
   });
